@@ -14,7 +14,7 @@ public class NeoForgeAttachments {
     private static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, Constants.MOD_ID);
 
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<PetState>> PET_STATE = ATTACHMENT_TYPES.register("pet_state",
-            () -> AttachmentType.builder(() -> PetState.DEFAULT).sync(PetState.STREAM_CODEC).build());
+            () -> AttachmentType.builder(() -> PetState.DEFAULT).serialize(PetState.MAP_CODEC, state -> !state.equals(PetState.DEFAULT)).sync(PetState.STREAM_CODEC).build());
 
     public static void register(IEventBus modEventBus) {
         ATTACHMENT_TYPES.register(modEventBus);

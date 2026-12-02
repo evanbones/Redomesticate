@@ -84,7 +84,9 @@ public class NeoForgePlatformHelper implements IPlatformHelper {
 
     @Override
     public void setPetState(Mob mob, PetState state) {
-        mob.setData(NeoForgeAttachments.PET_STATE, state);
+        if (!state.equals(getPetState(mob))) {
+            mob.setData(NeoForgeAttachments.PET_STATE, state);
+        }
     }
     ^///?}
 

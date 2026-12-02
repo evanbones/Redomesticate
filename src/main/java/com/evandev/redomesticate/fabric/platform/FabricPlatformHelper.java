@@ -74,7 +74,10 @@ public class FabricPlatformHelper implements IPlatformHelper {
 
     @Override
     public void setPetState(Mob mob, PetState state) {
-        mob.setAttached(FabricAttachments.PET_STATE, state);
+        if (state.equals(getPetState(mob))) {
+            return;
+        }
+        mob.setAttached(FabricAttachments.PET_STATE, state.equals(PetState.DEFAULT) ? null : state);
     }
     *///?}
 

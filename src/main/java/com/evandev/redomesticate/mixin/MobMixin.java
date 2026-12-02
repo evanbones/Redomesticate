@@ -37,7 +37,7 @@ import java.util.UUID;
 /*import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.storage.ValueInput;
-import net.minecraft.world.level.storage.ValueOutput;
+import com.mojang.serialization.Codec;
 import net.minecraft.world.phys.Vec3;
 *///?}
 
@@ -75,19 +75,12 @@ public abstract class MobMixin extends LivingEntity implements ICommandableMob, 
     //?}
 
     //? if >=26.1 {
-    /*@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
-    private void redomesticate$saveUniversalData(ValueOutput output, CallbackInfo ci) {
-        output.putInt("RedomesticateCommand", this.redomesticate$getCommand());
-        output.putBoolean("RedomesticateTamed", this.redomesticate$isTame());
-        output.storeNullable("RedomesticateOwner", UUIDUtil.CODEC, this.redomesticate$getTameOwnerUUID());
-    }
-
-    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
-    private void redomesticate$readUniversalData(ValueInput input, CallbackInfo ci) {
+    /*@Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void redomesticate$readLegacyData(ValueInput input, CallbackInfo ci) {
         if (!AlexsMobsCompat.hasNativeCommands((Mob) (Object) this)) {
-            this.redomesticate$setCommand(input.getIntOr("RedomesticateCommand", 0));
+            input.getInt("RedomesticateCommand").ifPresent(this::redomesticate$setCommand);
         }
-        this.redomesticate$setTame(input.getBooleanOr("RedomesticateTamed", false));
+        input.read("RedomesticateTamed", Codec.BOOL).ifPresent(this::redomesticate$setTame);
         input.read("RedomesticateOwner", UUIDUtil.CODEC).ifPresent(this::redomesticate$setTameOwnerUUID);
     }
     *///?} else {
